@@ -195,29 +195,28 @@ const App = () => {
             </div>
             <span className="font-bold text-white tracking-tight hidden sm:block">Ana Beatriz Miranda</span>
           </div>
-          
-          <div className="flex items-center gap-6">
-            {['About', 'Work', 'CV'].map((item) => (
-              <a 
-                key={item}
-                href={`#${item.toLowerCase()}`} 
-                className="text-xs font-bold uppercase tracking-widest text-slate-500 hover:text-white transition-all"
-              >
-                {item}
-              </a>
-            ))}
-            <button 
-              onClick={handleContactClick}
-              className="relative px-6 py-2.5 text-xs font-bold uppercase tracking-widest bg-white text-black rounded-full hover:bg-indigo-50 transition-all"
-            >
-              Contact
-              {showCopied && (
-                <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 px-3 py-1.5 bg-indigo-600 text-white text-[10px] font-bold rounded shadow-xl whitespace-nowrap">
-                  Email Copied!
-                </div>
-              )}
-            </button>
-          </div>
+<div className="flex items-center gap-4 sm:gap-6">
+         {['About', 'Work', 'Prototype', 'CV'].map((item) => (
+           <a 
+             key={item}
+             href={`#${item.toLowerCase()}`} 
+             className="text-xs font-bold uppercase tracking-widest text-slate-500 hover:text-white transition-all"
+           >
+             {item}
+           </a>
+         ))}
+         <button 
+           onClick={handleContactClick}
+           className="relative px-6 py-2.5 text-xs font-bold uppercase tracking-widest bg-white text-black rounded-full hover:bg-indigo-50 transition-all"
+         >
+           Contact
+           {showCopied && (
+             <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 px-3 py-1.5 bg-indigo-600 text-white text-[10px] font-bold rounded shadow-xl whitespace-nowrap">
+               Email Copied!
+             </div>
+           )}
+         </button>
+       </div>
         </div>
       </nav>
 
@@ -446,7 +445,7 @@ const App = () => {
               </div>
             </section>
 {/* Interactive AI Prototype */}
-            <section className="scroll-mt-32">
+            <section id="prototype" className="scroll-mt-32">
               <div className="flex items-center gap-4 text-white font-bold text-xs uppercase tracking-[0.3em] mb-12">
                 <div className="w-12 h-[1px] bg-indigo-500"></div>
                 Interactive AI Prototype
