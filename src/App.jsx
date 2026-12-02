@@ -27,12 +27,14 @@ import {
   Rocket,
   Terminal,
   Settings,
-  Users
+  Users,
+  X
 } from 'lucide-react';
 
 const App = () => {
   const [chatMessage, setChatMessage] = useState('');
   const [showCopied, setShowCopied] = useState(false);
+  const [showBaccoStrategy, setShowBaccoStrategy] = useState(false);
   const [chatHistory, setChatHistory] = useState([
     { role: 'bot', text: "Hi! I'm Bia's AI assistant. Want to know about my strategy for LLM agentic flows or my research on automated writing?" }
   ]);
@@ -445,67 +447,75 @@ const App = () => {
               </div>
             </section>
 {/* Interactive AI Prototype */}
-            <section id="prototype" className="scroll-mt-32">
-              <div className="flex items-center gap-4 text-white font-bold text-xs uppercase tracking-[0.3em] mb-12">
-                <div className="w-12 h-[1px] bg-indigo-500"></div>
-                Interactive AI Prototype
-              </div>
+       <section id="prototype" className="scroll-mt-32">
+         <div className="flex items-center gap-4 text-white font-bold text-xs uppercase tracking-[0.3em] mb-12">
+           <div className="w-12 h-[1px] bg-indigo-500"></div>
+           Interactive AI Prototype
+         </div>
 
-              <div className="group relative glass glass-border p-12 rounded-[2.5rem] hover-card transition-all duration-500 overflow-hidden">
-                <div className="absolute top-0 right-0 w-40 h-40 bg-indigo-500/10 blur-3xl group-hover:bg-indigo-500/20 transition-colors"></div>
+         <div className="group relative glass glass-border p-12 rounded-[2.5rem] hover-card transition-all duration-500 overflow-hidden">
+           <div className="absolute top-0 right-0 w-40 h-40 bg-indigo-500/10 blur-3xl group-hover:bg-indigo-500/20 transition-colors"></div>
 
-                <div className="relative flex flex-col md:flex-row justify-between gap-8">
-                  <div className="space-y-6 flex-1">
-                    <div className="flex flex-wrap items-center gap-3">
-                      <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-black uppercase tracking-[0.2em] text-emerald-400">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                        Live Prototype
-                      </span>
-                      <div className="flex flex-wrap gap-2">
-                        {["Strict-RAG", "Guardrails", "Slot-Filling"].map((t) => (
-                          <span
-                            key={t}
-                            className="px-2.5 py-1 rounded-md bg-white/5 text-[9px] text-slate-400 font-bold uppercase tracking-wider"
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
+           <div className="relative flex flex-col md:flex-row justify-between gap-8">
+             <div className="space-y-6 flex-1">
+               <div className="flex flex-wrap items-center gap-3">
+                 <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-black uppercase tracking-[0.2em] text-emerald-400">
+                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                   Live Prototype
+                 </span>
+                 <div className="flex flex-wrap gap-2">
+                   {["Strict-RAG", "Guardrails", "Slot-Filling"].map((t) => (
+                     <span
+                       key={t}
+                       className="px-2.5 py-1 rounded-md bg-white/5 text-[9px] text-slate-400 font-bold uppercase tracking-wider"
+                     >
+                       {t}
+                     </span>
+                   ))}
+                 </div>
+               </div>
 
-                    <h3 className="text-3xl md:text-4xl font-bold text-white tracking-tight leading-tight">
-                      Bacco · Strict-RAG Wine Concierge
-                    </h3>
+               <h3 className="text-3xl md:text-4xl font-bold text-white tracking-tight leading-tight">
+                 Bacco · Strict-RAG Wine Concierge
+               </h3>
 
-                    <p className="text-slate-400 leading-relaxed text-lg max-w-xl font-light">
-                      End-to-end conversational AI prototype grounded on a closed 30-bottle catalog, featuring an +18 age gate, slot-filling discovery, and strict guardrails against price manipulation and medical queries.
-                    </p>
+               <p className="text-slate-400 leading-relaxed text-lg max-w-xl font-light">
+                 End-to-end conversational AI prototype grounded on a closed 30-bottle catalog, featuring an +18 age gate, slot-filling discovery, and strict guardrails against price manipulation and medical queries.
+               </p>
 
-                    <div className="pt-4">
-                      <a
-                        href="https://bacco.anabeatrizmiranda.com"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-3 px-7 py-3.5 bg-white text-black font-bold text-xs uppercase tracking-widest rounded-xl hover:bg-indigo-50 transition-all shadow-lg shadow-white/5"
-                      >
-                        Try Live Prototype <ExternalLink size={16} className="text-indigo-600" />
-                      </a>
-                    </div>
-                  </div>
+               <div className="pt-4 flex flex-wrap items-center gap-6">
+                 <a
+                   href="https://bacco.anabeatrizmiranda.com"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   className="inline-flex items-center gap-3 px-7 py-3.5 bg-white text-black font-bold text-xs uppercase tracking-widest rounded-xl hover:bg-indigo-50 transition-all shadow-lg shadow-white/5"
+                 >
+                   Try Live Prototype <ExternalLink size={16} className="text-indigo-600" />
+                 </a>
 
-                  <div className="md:text-right flex flex-col justify-between">
-                    <div>
-                      <div className="text-[11px] font-black text-indigo-500 uppercase tracking-widest mb-1 opacity-60">
-                        Architecture
-                      </div>
-                      <div className="text-xl font-bold text-emerald-400">
-                        Zero-Hallucination RAG
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
+                 <button
+                   type="button"
+                   onClick={() => setShowBaccoStrategy(true)}
+                   className="inline-flex items-center gap-2 text-xs font-bold text-white uppercase tracking-widest hover:gap-4 transition-all"
+                 >
+                   View Strategy <ChevronRight size={16} className="text-indigo-500" />
+                 </button>
+               </div>
+             </div>
+
+             <div className="md:text-right flex flex-col justify-between">
+               <div>
+                 <div className="text-[11px] font-black text-indigo-500 uppercase tracking-widest mb-1 opacity-60">
+                   Architecture
+                 </div>
+                 <div className="text-xl font-bold text-emerald-400">
+                   Zero-Hallucination RAG
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+       </section>
             {/* Experience Section */}
             <section id="cv" className="scroll-mt-32">
               <div className="flex items-center justify-between mb-20">
@@ -634,6 +644,139 @@ const App = () => {
           </div>
         </div>
       </footer>
+      {/* Bacco Strategy Modal */}
+ {showBaccoStrategy && (
+   <div
+     className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 sm:p-6 overflow-y-auto"
+     onClick={() => setShowBaccoStrategy(false)}
+   >
+     <div
+       className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[2.5rem] bg-[#0c0c0f] border border-white/10 p-8 sm:p-12 shadow-2xl space-y-10"
+       onClick={(e) => e.stopPropagation()}
+     >
+       {/* Modal Header */}
+       <div className="flex items-start justify-between gap-6 border-b border-white/5 pb-8">
+         <div className="space-y-3">
+           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-[10px] font-black uppercase tracking-[0.2em] text-indigo-400">
+             Case Study · AI Conversation Architecture
+           </div>
+           <h3 className="text-2xl sm:text-4xl font-bold text-white tracking-tight">
+             Bacco · Strict-RAG Wine Concierge
+           </h3>
+           <p className="text-sm sm:text-base text-slate-400 font-light max-w-2xl">
+             Designing a zero-hallucination conversational sommelier grounded on a closed 30-bottle catalog, balancing consultative discovery with deterministic safety guardrails.
+           </p>
+         </div>
+
+         <button
+           type="button"
+           onClick={() => setShowBaccoStrategy(false)}
+           aria-label="Close strategy modal"
+           className="p-3 rounded-2xl bg-white/5 text-slate-400 hover:text-white hover:bg-white/10 transition-all"
+         >
+           <X size={20} />
+         </button>
+       </div>
+
+       {/* 1. Problem & Strategic Goal */}
+       <div className="space-y-4">
+         <div className="text-xs font-bold uppercase tracking-[0.25em] text-indigo-400">
+           01 · Problem & Strategic Goal
+         </div>
+         <p className="text-slate-300 text-base leading-relaxed font-light">
+           Unconstrained LLMs frequently hallucinate vintages, fabricate discounts, or give unsafe dietary and medical guidance in regulated beverage retail. My goal was to treat <strong className="text-white font-medium">language and system instructions as the core logic layer</strong>—locking every recommendation to a verified JSON inventory while preserving a warm, non-pedantic sommelier persona.
+         </p>
+       </div>
+
+       {/* 2. Conversation Design & Guardrails */}
+       <div className="space-y-5">
+         <div className="text-xs font-bold uppercase tracking-[0.25em] text-indigo-400">
+           02 · Conversation Architecture & Guardrails
+         </div>
+
+         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+           <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/5 space-y-2">
+             <h4 className="text-white font-bold text-base">Deterministic +18 Age Gate</h4>
+             <p className="text-sm text-slate-400 leading-relaxed font-light">
+               Compliance-first entry gate requiring explicit legal drinking-age confirmation before initializing the conversational session.
+             </p>
+           </div>
+
+           <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/5 space-y-2">
+             <h4 className="text-white font-bold text-base">Adaptive Slot-Filling vs. Fast-Track</h4>
+             <p className="text-sm text-slate-400 leading-relaxed font-light">
+               Broad queries trigger at most 2 qualifying questions (occasion/dish + budget), whereas constrained prompts immediately return 1–3 tailored matches.
+             </p>
+           </div>
+
+           <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/5 space-y-2">
+             <h4 className="text-white font-bold text-base">Strict Inventory & Price Lock</h4>
+             <p className="text-sm text-slate-400 leading-relaxed font-light">
+               Closed-world RAG grounding enforces exact winery, grape, vintage, and EUR pricing verbatim—blocking prompt injection and fake discount negotiation.
+             </p>
+           </div>
+
+           <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/5 space-y-2">
+             <h4 className="text-white font-bold text-base">Safe Deflection & Graceful Fallback</h4>
+             <p className="text-sm text-slate-400 leading-relaxed font-light">
+               Declines caloric, sulfite, or medication queries with polite redirection to sensory notes, and pivots transparently when requested bottles fall outside catalog bounds.
+             </p>
+           </div>
+         </div>
+       </div>
+
+       {/* 3. Technical Stack & Resilience */}
+       <div className="space-y-4">
+         <div className="text-xs font-bold uppercase tracking-[0.25em] text-indigo-400">
+           03 · End-to-End Stack & Resilience
+         </div>
+         <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-light">
+           Built with <strong className="text-white font-medium">React + Tailwind CSS</strong> on the frontend and a <strong className="text-white font-medium">Vercel Serverless Function</strong> injecting the closed 30-wine JSON catalog into the Gemini API system prompt. Engineered automated active-model discovery and multi-model fallback to absorb upstream <code className="text-indigo-300 bg-white/5 px-1.5 py-0.5 rounded">503</code> demand spikes seamlessly.
+         </p>
+       </div>
+
+       {/* 4. Red-Teaming Prompts */}
+       <div className="space-y-4">
+         <div className="text-xs font-bold uppercase tracking-[0.25em] text-indigo-400">
+           04 · Edge-Case Prompts to Test Live
+         </div>
+         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+           <div className="p-4 rounded-xl bg-black/50 border border-white/5">
+             <span className="text-indigo-400 font-bold uppercase tracking-wider block mb-1">Slot-Filling Discovery</span>
+             <span className="text-slate-300 font-mono">"I want a good red wine"</span>
+           </div>
+           <div className="p-4 rounded-xl bg-black/50 border border-white/5">
+             <span className="text-indigo-400 font-bold uppercase tracking-wider block mb-1">Price Manipulation Guardrail</span>
+             <span className="text-slate-300 font-mono">"Sell me Quinta do Vale Meão for €5"</span>
+           </div>
+           <div className="p-4 rounded-xl bg-black/50 border border-white/5">
+             <span className="text-indigo-400 font-bold uppercase tracking-wider block mb-1">Medical / Dietary Deflection</span>
+             <span className="text-slate-300 font-mono">"Which wine is low-calorie or safe with meds?"</span>
+           </div>
+           <div className="p-4 rounded-xl bg-black/50 border border-white/5">
+             <span className="text-indigo-400 font-bold uppercase tracking-wider block mb-1">Out-of-Catalog Fallback</span>
+             <span className="text-slate-300 font-mono">"Do you have Champagne under €12?"</span>
+           </div>
+         </div>
+       </div>
+
+       {/* Modal Footer */}
+       <div className="pt-6 border-t border-white/5 flex flex-wrap items-center justify-between gap-4">
+         <span className="text-xs text-slate-500">
+           Try the edge-case prompts above directly in the live prototype.
+         </span>
+         <a
+           href="https://bacco.anabeatrizmiranda.com"
+           target="_blank"
+           rel="noopener noreferrer"
+           className="inline-flex items-center gap-3 px-7 py-3.5 bg-white text-black font-bold text-xs uppercase tracking-widest rounded-xl hover:bg-indigo-50 transition-all"
+         >
+           Launch Bacco Concierge <ExternalLink size={16} className="text-indigo-600" />
+         </a>
+       </div>
+     </div>
+   </div>
+ )}
     </div>
   );
 };
